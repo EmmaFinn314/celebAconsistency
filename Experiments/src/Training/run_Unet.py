@@ -38,6 +38,8 @@ duration.add_argument("--steps", help="Total number of optimizer steps (default:
 duration.add_argument("--epochs", help="Number of complete passes over the training split", type=int, default=None)
 parser.add_argument("--save-every", help="Save checkpoint every N steps (overrides default schedule)", type=int, default=None)
 parser.add_argument("--num-checkpoints", help="Number of log-spaced checkpoints to save", type=int, default=None)
+### choose which optmizer steps to take checkpoints at 
+parser.add_argument("--save-steps-file", help="Text file of optimizer steps at which to save checkpoints, one per line", type=str, default=None)
 parser.add_argument("--suffix", help="Suffix to append to save folder name", type=str, default=None)
 parser.add_argument("--save-root", type=str, default=None,
                     help="Directory containing model run folders (default: Experiments/Saves_new).")
@@ -238,7 +240,13 @@ if __name__ == '__main__':
     sweeping = 1.0
     
     # Saving times for the model during training
-    if args['num_checkpoints'] is not None:
+    ### read the provided txt file to find out which checkpoints we want to take
+    if args['save_steps_file'] is not None:
+        times_save = np.loadtxt(os.path.expanduser(args['save_steps_file']), dtype=int, ndmin=1)
+        times_save = times_save[times_save < config.N_STEPS]
+        shutil.copy(os.path.expanduser(args['save_steps_file']), os.path.join(config.path_save, suffix, 'checkpoint_steps.txt'))
+        print(f'Checkpoint schedule from file: {len(times_save)} checkpoints, plus the final step')
+    elif args['num_checkpoints'] is not None:
         # Generate log-spaced save times based on --num-checkpoints
         times_save = np.unique(np.logspace(0, np.log10(config.N_STEPS), args['num_checkpoints']).astype(int))
         times_save = np.concatenate([[0], times_save])  # Always include 0
