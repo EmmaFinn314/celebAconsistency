@@ -444,6 +444,10 @@ def train(model, trainloader, optimizer, config, df, loss_fn,
                     val_loss += loss
                 val_loss /= (i+1)
                 print(f'Validation loss: {val_loss:.5f}')
+                with open(config.path_save + suffix + 'val_losses.csv', 'a') as f:
+                    if n_ep == 10 and offset == 0:
+                        f.write('epoch,step,train_loss_epoch_avg,val_loss\n')
+                    f.write(f'{n_ep},{n_steps},{epoch_loss:.6g},{val_loss:.6g}\n')
                 epochs_losses_val.append(val_loss)
             if valloader is not None:
                 running_plot_train_test_loss(epochs_losses_train, epochs_losses_val, config, suffix)
