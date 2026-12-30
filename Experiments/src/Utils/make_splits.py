@@ -60,7 +60,7 @@ def make_index_splits(labels, sizes, seed, n_test):
     #### Returns ({('A', n): idx, ('B', n): idx}, test_idx, pool_size)
     n_total = len(labels)
     train = np.flatnonzero(labels == 0)
-    test = np.arrange(n_total - n_test, n_total)
+    test = np.arange(n_total - n_test, n_total)
     if not np.all(labels[test] == 2):
         raise ValueError("the last n_test images are not all in the official test partition")
     rng = np.random.default_rng(seed)
