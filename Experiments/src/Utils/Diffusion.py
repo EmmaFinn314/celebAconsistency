@@ -379,7 +379,7 @@ def test_one_batch(X, model, loss_fn,
     return loss.detach().item(), X_t
 
 def train(model, trainloader, optimizer, config, df, loss_fn,
-          sweep=1., times_save=[], offset=0, suffix='', generate=False, valloader=None):
+          sweep=1., times_save=[], offset=0, suffix='', generate=False, valloader=None, save_epochs=True):
     
     n_steps = offset    # Number of SGD steps
     k_steps = 100       # Number of steps before printing
