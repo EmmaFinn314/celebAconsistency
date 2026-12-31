@@ -271,6 +271,7 @@ if __name__ == '__main__':
         model, trainloader, optimizer, config, df,
         loss_fn, sweeping, times_save, offset, suffix,
         generate=not args['no_generate'], valloader=testloader,
+        save_epochs=args['save_steps_file'] is None,
     )
     final_checkpoint = os.path.join(path_models, f'Model_{final_step}')
     if not os.path.exists(final_checkpoint):

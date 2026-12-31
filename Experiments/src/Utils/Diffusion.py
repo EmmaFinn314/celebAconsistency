@@ -454,7 +454,7 @@ def train(model, trainloader, optimizer, config, df, loss_fn,
             else:
                 running_plot_train_test_loss(epochs_losses_train, epochs_losses_train, config, suffix)
 
-        if n_ep in epochs_to_save:
+        if save_epochs and n_ep in epochs_to_save:
             # Save model
             p = config.path_save + suffix + 'Models/' + 'Model_epoch_{:d}'.format(n_ep)
             torch.save(model.state_dict(), p)
