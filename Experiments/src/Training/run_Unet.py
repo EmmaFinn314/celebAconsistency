@@ -56,6 +56,10 @@ print(args)
 
 # Get arguments
 n = args['num']
+if args['data_file'] is not None:
+    n_file = torch.load(os.path.expanduser(args['data_file']), weights_only=True).shape[0]
+    if n_file != n:
+        parser.error(f"-n is {n} but {args['data_file']} holds {n_file} images")
 index = args['index']
 size = args['img_size']
 lr = args['learning_rate']
