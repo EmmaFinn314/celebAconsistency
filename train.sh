@@ -1,7 +1,7 @@
 #!/bin/bash
 #SBATCH --clusters=srf_gpu_01
 #SBATCH --partition=standard-gpu
-#SBATCH --exclude=cholgpu01              # its T4 is several times slower than the A40s
+#SBATCH --exclude=cholgpu01.cpu.stats.ox.ac.uk              # its T4 is several times slower than the A40s
 #SBATCH --gres=gpu:1
 #SBATCH --cpus-per-task=4
 #SBATCH --time=06:00:00                  # submit_batch.sh sets this per n
